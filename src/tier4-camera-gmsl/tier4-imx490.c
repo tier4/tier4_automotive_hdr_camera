@@ -1359,7 +1359,7 @@ static int tier4_imx490_get_private_ctrls(struct v4l2_ctrl *ctrl)
 	if (TIERIV_C2_CAMERA_CID_ISP_PARAM + 1 <= ctrl->id &&
 		ctrl->id < TIERIV_C2_CAMERA_CID_ISP_PARAM +
 			ARRAY_SIZE(tier4_imx490_private_ctrl_list)) {
-		dev_info(tc_dev->dev, "%s: ISP param ctrl id 0x%x\n",
+		dev_dbg(tc_dev->dev, "%s: ISP param ctrl id 0x%x\n",
 				__func__, ctrl->id);
 
 		err = tier4_gw5300_isp_get_param(priv->isp_dev,
@@ -1445,7 +1445,7 @@ static int tier4_imx490_set_private_ctrls(struct v4l2_ctrl *ctrl)
 			if (ctrl_priv->param_type == TIER4_GW5300_PARAM_FLOAT)
 				raw = tier4_imx490_int_to_float_bits(ctrl->val);
 
-			dev_info(tc_dev->dev, "%s: ISP param ctrl id 0x%x\n",
+			dev_dbg(tc_dev->dev, "%s: ISP param ctrl id 0x%x\n",
 				 __func__, ctrl->id);
 
 			err = tier4_gw5300_isp_set_param(priv->isp_dev,
