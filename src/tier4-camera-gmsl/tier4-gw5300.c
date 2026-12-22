@@ -640,7 +640,7 @@ int tier4_gw5300_isp_set_param(struct device *dev, u8 spec_id, u8 context,
 	packet[len] = calcCheckSum(packet, len);
 	len++;
 
-	dev_info(dev,
+	dev_dbg(dev,
 		 "%s: spec_id=%u context=%u param_id=0x%04x type=%u width=%d value=0x%08x\n",
 		 __func__, spec_id, context, param_id, param_type, width, value);
 
@@ -749,7 +749,7 @@ int tier4_gw5300_isp_get_param(struct device *dev, u8 spec_id, u8 context,
 			for (i = 0; i < width; i++)
 				v |= (u32)resp[15 + i] << (8 * i);
 			*value = v;
-			dev_info(dev,
+			dev_dbg(dev,
 				 "%s: param_id=0x%04x type=%u value=0x%08x\n",
 				 __func__, param_id, param_type, v);
 			ret = 0;
