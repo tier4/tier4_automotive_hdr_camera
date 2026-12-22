@@ -1,3 +1,9 @@
+tier4-camera-gmsl (3.2.1) focal; urgency=medium
+
+  * Lowered the log level of ISP parameter reads and writes for C2/C2MP and C3 to debug, so frequent V4L2 control updates no longer flood the system log
+
+ -- tier4 <camera@tier4.jp>  Wed, 23 Dec 2026 05:20:26 +0900
+
 tier4-camera-gmsl (3.2.0) focal; urgency=medium
 
   * Added automatic detection of MP and standard cameras at probe for C1/C1MP and C2/C2MP
